@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>ScenarijiPro</title>
+        <meta charset="utf-8"/>                                 
+        <meta name="viewport" content="width=device-width"/>
+        <link rel="stylesheet" type="text/css" href="../CSS/user.css">
+    </head>
+    <body>
+        <div class="glavni-dio">
+            <div class="naslov">Postavke korisničkog računa</div>
+            <hr>
+            <div class="italik-tekst">
+                Upravljajte Vašim korisničkim računom, sigurnosnim postavkama i notifikacijama
+            </div>
+            
+            <div class="podaci-o-racunu">
+                <div>Podaci o korisničkom računu</div>
+                <form>
+                    <label for="ime">Ime i prezime </label>
+                    <input type="text" id="ime" name="ime" placeholder="Mujo Mujic"><br>
+                    <label for="email">Email adresa </label>
+                    <input type="email" id="email" name="email" placeholder="mujo.mujic@primjer.com"><br>
+                    <label for="br-elemenata">Broj elemenata po stranici </label>
+                    <input type="number" id="br-elemenata" name="br-elemenata" min="1" max="100">
+                </form>
+            </div>
+            <div class="sigurnost">
+                <div>Sigurnosne postavke</div>
+                <label for="sifra">Nova šifra </label>
+                <input type="password" id="sifra" name="sifra"><br>
+                <input type="checkbox" name="tfa" id="tfa">
+                <label for="tfa">Omogući Two-Factor Authentication</label>
+            </div>
+            <div class="notifikacije">
+                <div>Notifikacije</div>
+                <label>Preferirani način komunikacije </label>
+                <input type="radio" name="komunikacija" id="email">
+                <label for="email">Email</label>
+                <input type="radio" name="komunikacija" id="sms">
+                <label for="sms">SMS</label>
+                <input type="radio" name="komunikacija" id="none">
+                <label for="none">None</label><br>
+                <label for="frequency">Notification frequency</label>
+                <select name="frequency" id="frequency">
+                    <option value="daily">Daily</option>
+                    <option value="weekly">Weekly</option>
+                    <option value="monthly">Monthly</option>
+                    <option value="never">Never</option>
+                </select>
+            </div>
+            <button id="spasi">Spasi promjene</button>
+        </div>
+    </body>
+</html>

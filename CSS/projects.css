@@ -1,0 +1,244 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Poppins:wght@100..900&display=swap');
+
+body {
+    background-color: #f5f6fa;
+    font-family: 'Poppins', 'Inter', sans-serif;
+}
+
+.lijevi-sidebar {
+    background-color: #f8f9fb;
+    width: 250px;
+    height: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 20px;
+}
+
+#sidebar-naslov {
+    font-weight: bolder;
+    color: rgb(15, 15, 222);
+}
+
+ul {
+    list-style: none;
+    margin: 0;
+}
+
+li a {
+    display: block;
+    color: black;
+    padding: 20px 16px;
+    text-decoration: none;
+}
+
+li a img {
+    width: 10%;
+    height: auto;
+}
+
+li a:hover {
+    background-color: #d6e8f9;
+    border-radius: 15px;
+}
+
+.active {
+    background-color: #E9EEFF;
+    color:  #5B3FFF;
+    font-weight: bold; 
+    border-radius: 15px;
+}
+
+.profil {
+    background-color: rgb(238, 236, 236);
+    display: flex;
+    align-items: center;
+    padding: 5px;
+    border-radius: 15px;
+    margin-top: 30px;
+}
+
+.krug {
+    background-color: #333333;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 15px;
+}
+
+.inform .ime {
+    font-size: 16px;
+    font-weight: bold;
+    color: #333333;
+}
+
+.inform .clanstvo {
+    font-size: 14px;
+}
+
+/*Glavni sadržaj*/
+
+.glavni-sadrzaj {
+    width: calc(100% - 250px);
+    margin-left: 270px; 
+    padding: 20px;
+}
+
+/*Zaglavlje*/
+.naslov {
+    margin: 0;
+    font-size: 36px;
+    font-weight: bold;
+    flex-grow: 1;  
+}
+
+.zaglavlje {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;  
+    padding: 10px;
+    max-width: 95%; 
+    box-sizing: border-box; 
+    overflow: hidden; 
+}
+
+button {
+    background-color: #5B3FFF;
+    color: white;
+    border-radius: 10px;
+    border-style: none;
+    padding: 10px;
+    margin-left: 10px;
+    font-size: 16px;
+}
+
+button:hover {
+    background-color: #1f00ca;
+}
+
+input[type=text] {
+    background-color: white;
+    border-radius: 10px;
+    border-style: none;
+    padding: 10px;
+    width: 70px;
+    margin-left: 10px;
+    font-size: 16px;
+}
+
+.pretraga-dugme {
+    display: flex;
+    justify-content: flex-end;  
+    align-items: center;
+}
+
+/*Kartice - grid*/
+.grid-container {
+    margin-top: 40px;
+    display: grid;
+    padding: 10px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 95%;
+    overflow: hidden;
+}
+
+.grid-container div {
+    padding: 10px;
+    border-radius: 10px;
+    border: lightgray;
+    border-style: solid;
+    border-width: 2px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+}
+
+.grid-container div:not(:last-child) {
+    background-color: white;
+} 
+
+.grid-container div:last-child {
+    border-style: dashed;
+    background-color: rgb(234, 233, 233);
+    display: flex;
+    flex-direction: column;  
+    align-items: center;     
+    justify-content: center;
+    text-align: center;      
+}
+
+.grid-container div:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); 
+}
+
+.kartica-zaglavlje {
+    border-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.kartica-naslov {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 0;
+    display: inline-block;
+    margin-top: 5px;
+}
+
+.kartica-opis {
+    font-size: 16px;
+    color: gray;
+    margin-top: 7px;
+    margin-bottom: 30px;
+}
+
+.kartica-status, .kartica-stranice, .kartica-izmjena {
+    margin-top: 4px;
+    margin-bottom: 4px;
+}
+
+#aktivna-kartica {
+    border-radius: 10px;
+    border: blue;
+    border-style: solid;
+    border-width: 1px;
+}
+
+.kartica-aktivan {
+    font-weight: bold;
+    color: #5B3FFF;
+    display: inline-flex;
+    justify-content: flex-end;
+    background-color: #E9EEFF;
+    border-radius: 10px;
+    padding: 4px;
+}
+
+@media (max-width: 750px) {
+    .lijevi-sidebar {
+        position: relative; 
+        width: 100%; 
+        height: auto;
+    }
+
+    .glavni-sadrzaj {
+        width: 100%;
+        margin-left: 0; 
+        margin-top: 20px;
+    }
+
+    .grid-container {
+        grid-template-columns: 1fr; 
+    }
+
+    li a img {
+        width: 7%;
+        height: auto;
+    }
+}

@@ -1,0 +1,183 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Poppins:wght@100..900&display=swap');
+
+body {
+    background-color: #f5f6fa;
+    font-family: 'Poppins', 'Inter', sans-serif;
+}
+
+/*zaglavlje*/
+
+.zaglavlje {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.05);
+}
+
+.zaglavlje ul {
+    background-color: white;
+    list-style-type: none;
+    margin: 0;
+    padding: 20px;
+    width: 97%;
+    display: flex;
+    align-items: center;     
+    justify-content: space-between; 
+    position: sticky;
+    position: sticky;
+    top: 0;
+}
+
+.zaglavlje-lijevi {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 20px;
+}
+
+.zaglavlje-centar { 
+    display: flex;
+    justify-content: center;
+    flex: 1; 
+    gap: 10px; 
+}
+
+ul button {
+    padding: 7px;
+    font-size: 14px;
+    border-radius: 7px;
+    box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.zaglavlje-centar button {
+    background-color: rgb(222, 222, 222);
+    border-color: gray;
+    border-width: 1px;
+    border-style: solid;
+}
+
+.zaglavlje-centar button:hover {
+    background-color: #f0f0f0
+}
+
+.dugme-spasi {
+    background-color: #28a745;
+    color: white;
+    border-style: none;
+    padding-left: 15px;
+    padding-right: 15px;
+    transition: background-color 0.2s ease;
+}
+
+.dugme-spasi:hover {
+    background-color:  #218838;
+}
+
+/*sidebar*/
+
+.sidebar {
+    background-color: white;
+    width: 250px;
+    margin-top: 0px;
+    padding: 20px;
+    height: 100%;
+    position: fixed;
+    left: 0;
+}
+
+.sidebar p {
+    font-size: 20px;
+    font-weight: bold;
+    padding-left: 15px;
+}
+
+.sidebar ul {
+    list-style-type: none;
+    padding-left: 15px;
+}
+
+.sidebar ul li {
+    display: block;
+    color: black;
+    padding: 15px;
+    text-decoration: none;
+}
+
+.active {
+    background-color: #E9EEFF;
+    border-radius: 10px;
+    border-left-color: #5B3FFF;
+    border-left-style: solid;
+    border-left-width: 5px;
+}
+
+/*editor*/
+
+.editor {
+    background-color: #fff;
+    max-width: calc(100% - 250px);
+    margin: 60px 80px 0 400px;
+    padding: 200px 80px 70px 80px; /*top right bottom left*/
+    border-radius: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.naslov {
+    color: #D68A00;
+    font-size: x-large;
+    font-weight: bolder;
+}
+
+.scenariji-sadrzaj {
+    font-size: 20px;
+    margin-top: 150px;
+}
+
+.scenariji {
+    margin-top: 1.5em;
+}
+
+@media (max-width: 750px) {
+
+    .sidebar {
+        position: relative; 
+        width: 100%; 
+        height: auto; 
+        margin: 0;
+        padding: 10px;
+    }
+
+    
+    .editor {
+        max-width: 100%;
+        margin: 20px auto;
+        padding: 40px 20px;
+    }
+
+    
+    .zaglavlje-centar {
+        flex-wrap: wrap; 
+        justify-content: center; 
+        gap: 8px;
+    }
+
+    .zaglavlje-centar button {
+        flex: 1 1 45%; 
+        min-width: 100px;
+    }
+
+    .zaglavlje ul {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .zaglavlje-lijevi {
+        justify-content: center;
+        margin-bottom: 10px;
+    }
+
+    .dugme-spasi {
+        margin-top: 10px;
+    }
+}
