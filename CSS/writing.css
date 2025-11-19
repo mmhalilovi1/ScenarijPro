@@ -35,28 +35,32 @@ body {
     font-size: 20px;
 }
 
-.zaglavlje-centar { 
+.zaglavlje-centar, .dugmad { 
     display: flex;
     justify-content: center;
     flex: 1; 
     gap: 10px; 
 }
 
-ul button {
+/*ul button {
     padding: 7px;
     font-size: 14px;
     border-radius: 7px;
     box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.05);
-}
+}*/
 
-.zaglavlje-centar button {
+.siva-dugmad, .dugme-spasi {
+    padding: 7px;
+    font-size: 14px;
+    border-radius: 7px;
+    box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.05);
     background-color: rgb(222, 222, 222);
     border-color: gray;
     border-width: 1px;
     border-style: solid;
 }
 
-.zaglavlje-centar button:hover {
+.siva-dugmad:hover {
     background-color: #f0f0f0
 }
 
@@ -113,7 +117,7 @@ ul button {
 
 /*editor*/
 
-.editor {
+#editor {
     background-color: #fff;
     max-width: calc(100% - 250px);
     margin: 60px 80px 0 400px;
@@ -149,7 +153,7 @@ ul button {
     }
 
     
-    .editor {
+    #editor {
         max-width: 100%;
         margin: 20px auto;
         padding: 40px 20px;
@@ -180,4 +184,56 @@ ul button {
     .dugme-spasi {
         margin-top: 10px;
     }
+
+    .dugmad, #poruke {
+        margin: 20px 10px !important;
+        padding: 20px;
+        max-width: 100%;
+    }
+
+    .dugmad {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .dugmad button {
+        flex: 1 1 45%;
+        min-width: 120px;
+    }
+
+    @media (max-width: 400px) {
+        .dugmad button {
+            flex: 1 1 100%;
+            min-width: 100%;
+        }
+    }
+}
+
+/* div za dugmad za modul + div za prikaz poruka*/
+.dugmad, #poruke {
+    background-color: #fff;
+    margin: 40px 80px 0 400px;
+    border-radius: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+    padding: 30px;
+}
+
+#poruke {
+    text-align: center;
+    font-size: 18px;
+    display: none;
+} 
+
+.dugmad {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.dugmad button {
+    flex: 1 1 auto;
+    min-width: 140px;
 }
