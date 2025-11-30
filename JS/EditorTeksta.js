@@ -2,13 +2,15 @@ let EditorTeksta = function (divElement){
     if(!divElement.isContentEditable)
         throw "Neispravan DIV, ne posjeduje contenteditable atribut!";
     if(divElement.tagName.toLowerCase() !== "div")   
-        throw "Pogresan tip elementa";
+        throw "Pogresan tip elementa!";
 
     let dajBrojRijeci = function() {
         let U = 0, B = 0, I = 0;
 
         function jelRijec(str) {
-            return /^[A-Za-zÀ-ž0-9]+([-'][A-Za-zÀ-ž0-9]+)*$/.test(str);
+            if (!/[A-Za-zÀ-ž]/.test(str)) return false;
+            if (/[0-9]/.test(str)) return false;
+            return /^[A-Za-zÀ-ž]+([-''][A-Za-zÀ-ž]+)*$/.test(str);
         }
 
         function analiziraj(node, bold = false, italic = false){
@@ -55,13 +57,40 @@ let EditorTeksta = function (divElement){
             return /^[A-Z ]+$/.test(linija);     
         }
 
-        for(let i = 0; i < linijeTeksta.length; i++){
-            let linija = linijeTeksta[i];
-            if(!jelUloga(linija)) continue;
-            let sljedeca = linijeTeksta[i + 1] || "";
+        function jeSamoNapomena(linija) {
+            return /^\([^()]*\)$/.test(linija.trim());
+        }   
 
-            if(sljedeca !== "" && !jelUloga(sljedeca))
-                if(!uloge.includes(linija)) uloge.push(linija);
+        for (let i = 0; i < linijeTeksta.length; i++) {
+            let linija = linijeTeksta[i];
+            if (!jelUloga(linija)) continue;
+
+            let j = i + 1;
+            while (j < linijeTeksta.length && linijeTeksta[j].trim() === "") j++;
+
+            if (j >= linijeTeksta.length) continue;
+
+            let sljedeca = linijeTeksta[j];
+
+            if (jelUloga(sljedeca)) continue;
+
+            if (jeSamoNapomena(sljedeca)) {
+                j++;
+                while (j < linijeTeksta.length && linijeTeksta[j].trim() === "") j++;
+                if (j >= linijeTeksta.length) continue;
+                let nakonNapomene = linijeTeksta[j];
+
+                if (jelUloga(nakonNapomene)) continue;
+
+                if (!jeSamoNapomena(nakonNapomene) && nakonNapomene !== "") {
+                    if (!uloge.includes(linija)) uloge.push(linija);
+                }
+                continue;
+            }
+
+            if (!jeSamoNapomena(sljedeca)) {
+                if (!uloge.includes(linija)) uloge.push(linija);
+            }
         }
 
         return uloge;
@@ -91,20 +120,30 @@ let EditorTeksta = function (divElement){
                 if (brojPonavljanja[linija] !== undefined) brojPonavljanja[linija]++;
         }
 
-        function razlikaSlova(a, b){
-            if (a.length !== b.length) return 100; 
+        function razlikaSlova(a, b) {
+            let i = 0, j = 0;
             let razlika = 0;
-            for (let i = 0; i < a.length; i++) 
-                if (a[i] !== b[i]) razlika++;
-            
+
+            while (i < a.length && j < b.length) {
+                if (a[i] !== b[j]) {
+                    razlika++;
+                    if (a.length > b.length) i++;
+                    else if (b.length > a.length) j++;
+                    else { i++; j++; }
+                } else {
+                    i++; j++;
+                }
+            }
+            razlika += Math.abs((a.length - i) - (b.length - j));
+
             return razlika;
         }
 
-        function slicno(a, b){
-            if (a.length !== b.length) return false;
-            let razlika = razlikaSlova(a, b);
-            if(a.length > 5) return razlika <= 2;
-            return razlika <= 1;
+        function slicno(a, b) {
+            if (Math.abs(a.length - b.length) > 1) return false;
+            let diff = razlikaSlova(a, b);
+            if (Math.max(a.length, b.length) > 5) return diff <= 2;
+            return diff <= 1;
         }
 
         let pogresne = [];
@@ -133,6 +172,10 @@ let EditorTeksta = function (divElement){
             return /^[A-Z ]+$/.test(linija);   
         }
 
+        function jeNapomena(linija) {
+            return /^\(.*\)$/.test(linija); 
+        }
+
         let brojac = 0;
         for(let i = 0; i < linijeTeksta.length; i++){
             let linija = linijeTeksta[i];
@@ -142,7 +185,7 @@ let EditorTeksta = function (divElement){
                 while(j < linijeTeksta.length){
                     let sljedeca = linijeTeksta[j];
                     if(sljedeca === "" || jelUloga(sljedeca)) break;
-                    brojac++;
+                    if(!jeNapomena(sljedeca)) brojac++;
                     j++;
                 }
             }
@@ -352,6 +395,7 @@ let EditorTeksta = function (divElement){
             return !jelPrazna(linija);
         }
 
+
         let listaScena = [];
         let trenutnaScena = { naslov: "NO SCENE", replike: [] };
         let trenutniSegment = []; 
@@ -397,6 +441,7 @@ let EditorTeksta = function (divElement){
                 trenutneLinije = [];
                 continue;
             }
+
 
             if (jelZagrada(ln)) {
                 if (trenutnaUloga) 
@@ -450,9 +495,9 @@ let EditorTeksta = function (divElement){
 
         return rezultat;
     }
-    
+       
     let formatirajTekst = function(komanda) {
-        let opcije = ["bold", "italic", "underline"];
+        const opcije = ["bold", "italic", "underline"];
         if (!opcije.includes(komanda)) return false;
 
         let selection = window.getSelection();
@@ -460,42 +505,9 @@ let EditorTeksta = function (divElement){
 
         let range = selection.getRangeAt(0);
         if (range.collapsed) return false;
-
         if (!divElement.contains(range.commonAncestorContainer)) return false;
 
-        let tag = "";
-        if (komanda === "bold") tag = "B";
-        if (komanda === "italic") tag = "I";
-        if (komanda === "underline") tag = "U";
-
-        let extracted = range.cloneContents();
-        function istiTagovi(node) {
-            if (node.nodeType === Node.ELEMENT_NODE) {
-                if (node.tagName === tag) {
-                    let frag = document.createDocumentFragment();
-                    while(node.firstChild) frag.appendChild(istiTagovi(node.firstChild));
-                    return frag;
-                }
-
-                let clone = node.cloneNode(false);
-                node.childNodes.forEach(c => clone.appendChild(istiTagovi(c)));
-                return clone;
-            }
-            return node.cloneNode(true);
-        }
-
-        let tagovi = istiTagovi(extracted);
-        let formatirano = document.createElement(tag);
-        formatirano.appendChild(tagovi);
-
-        range.deleteContents();
-        range.insertNode(formatirano);
-
-        selection.removeAllRanges();
-        let newRange = document.createRange();
-        newRange.setStartAfter(formatirano);
-        newRange.collapse(true);
-        selection.addRange(newRange);
+        document.execCommand(komanda, false, null);
         return true;
     };
 
