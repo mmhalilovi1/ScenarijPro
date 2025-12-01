@@ -44,20 +44,22 @@ let EditorTeksta = function (divElement){
             italic: I
         }
     }
-                                                    
+    
+    // pomoćna funkcija koja se koristi u više funkcija
+    function jelUloga(linija){
+        if(!linija) return false;
+        if(!/[A-Z]/.test(linija)) return false;    
+        return /^[A-Z ]+$/.test(linija);     
+    }
+
+
     let dajUloge = function() {                     
         let tekst = divElement.innerText;            
         let linijeTeksta = tekst.split(/\r?\n/).map(linija => linija.trim());    
     
         let uloge = [];
         
-        function jelUloga(linija){
-            if(!linija) return false;
-            if (!/[A-Z]/.test(linija)) return false;    
-            return /^[A-Z ]+$/.test(linija);     
-        }
-
-        function jeSamoNapomena(linija) {
+        function jelSamoNapomena(linija) {
             return /^\([^()]*\)$/.test(linija.trim());
         }   
 
@@ -74,7 +76,7 @@ let EditorTeksta = function (divElement){
 
             if (jelUloga(sljedeca)) continue;
 
-            if (jeSamoNapomena(sljedeca)) {
+            if (jelSamoNapomena(sljedeca)) {
                 j++;
                 while (j < linijeTeksta.length && linijeTeksta[j].trim() === "") j++;
                 if (j >= linijeTeksta.length) continue;
@@ -82,13 +84,13 @@ let EditorTeksta = function (divElement){
 
                 if (jelUloga(nakonNapomene)) continue;
 
-                if (!jeSamoNapomena(nakonNapomene) && nakonNapomene !== "") {
+                if (!jelSamoNapomena(nakonNapomene) && nakonNapomene !== "") {
                     if (!uloge.includes(linija)) uloge.push(linija);
                 }
                 continue;
             }
 
-            if (!jeSamoNapomena(sljedeca)) {
+            if (!jelSamoNapomena(sljedeca)) {
                 if (!uloge.includes(linija)) uloge.push(linija);
             }
         }
@@ -102,12 +104,6 @@ let EditorTeksta = function (divElement){
 
         let uloge = dajUloge();
     
-        function jelUloga(linija){
-            if(!linija) return false;
-            if (!/[A-Z]/.test(linija)) return false;   
-            return /^[A-Z ]+$/.test(linija);   
-        }
-
         let brojPonavljanja = {};
         for(let uloga of uloge) brojPonavljanja[uloga] = 0;
 
@@ -166,13 +162,7 @@ let EditorTeksta = function (divElement){
         let tekst = divElement.innerText;
         let linijeTeksta = tekst.split(/\r?\n/).map(linija => linija.trim());
 
-        function jelUloga(linija){
-            if(!linija) return false;
-            if (!/[A-Z]/.test(linija)) return false;   
-            return /^[A-Z ]+$/.test(linija);   
-        }
-
-        function jeNapomena(linija) {
+        function jelNapomena(linija) {
             return /^\(.*\)$/.test(linija); 
         }
 
@@ -185,7 +175,7 @@ let EditorTeksta = function (divElement){
                 while(j < linijeTeksta.length){
                     let sljedeca = linijeTeksta[j];
                     if(sljedeca === "" || jelUloga(sljedeca)) break;
-                    if(!jeNapomena(sljedeca)) brojac++;
+                    if(!jelNapomena(sljedeca)) brojac++;
                     j++;
                 }
             }
@@ -199,12 +189,6 @@ let EditorTeksta = function (divElement){
         let linijeTeksta = tekst.split(/\r?\n/).map(linija => linija.trim());
 
         let ulogaUppercase = uloga.toUpperCase();
-
-        function jelUloga(linija){
-            if(!linija) return false;
-            if (!/[A-Z]/.test(linija)) return false;   
-            return /^[A-Z ]+$/.test(linija);   
-        }
 
         function jelNaslovScene(linija){
             if (!linija) return false;
@@ -355,146 +339,161 @@ let EditorTeksta = function (divElement){
     }
 
     let grupisiUloge = function() {
-        let tekst = divElement.innerText;
-        let linijeTeksta = tekst.split(/\r?\n/).map(linija => linija.trim());
+        let tekst = divElement.innerText || "";
+        let linije = tekst.split(/\r?\n/);
 
-        function jelUloga(linija){
-            if(!linija) return false;
-            if (!/[A-Z]/.test(linija)) return false;   
-            return /^[A-Z ]+$/.test(linija);   
+        function jelPrazan(red) {
+            return red.trim() === "";
         }
 
-        function jelNaslovScene(linija){
-            if (!linija) return false;
-            if (!linija.startsWith("INT.") && !linija.startsWith("EXT.")) return false;
-            if (!/[A-Z]/.test(linija)) return false;
-            return /^[A-Z0-9 .\-]+$/.test(linija) && / - (DAY|NIGHT|AFTERNOON|EVENING|MORNING)$/.test(linija);
+        function jelZagrada(red) {
+            let t = red.trim();
+            return /^\(.*\)$/.test(t);
         }
 
-        function jelZagrada(linija){
-            return /^\(.*\)$/.test(linija);
+        function jelScena(red) {
+            if (!red) return false;
+            let t = red.trim();
+            if (!t.startsWith("INT.") && !t.startsWith("EXT.")) return false;
+            if (!/[A-Z]/.test(t)) return false;
+            return /^[A-Z0-9 .\-]+ - (DAY|NIGHT|AFTERNOON|EVENING|MORNING)$/.test(t);
         }
 
-        function jelPrazna(linija){
-            return linija === "";
+        function jelSvaVelikaSlova(str) {
+            if (!str) return false;
+            return /[A-Z]/.test(str) && /^[A-Z ]+$/.test(str.trim());
         }
 
-        function jelGovor(linija){
-            if (jelUloga(linija)) return false;
-            if (jelNaslovScene(linija)) return false;
-            if (jelZagrada(linija)) return false;
-            if (jelPrazna(linija)) return false;
-            return true;
-        }
+        function jeLiUloga(red, linije, i) {
+            if (!red) return false;
+            let t = red.trim();
+            if (!jelSvaVelikaSlova(t)) return false;
 
-        function jelAkcija(linija){
-            if (jelUloga(linija)) return false;
-            if (jelNaslovScene(linija)) return false;
-            if (jelZagrada(linija)) return false;
-            if (jelGovor(linija)) return false;
-            return !jelPrazna(linija);
-        }
+            for (let j = i + 1; j < linije.length; j++) {
+                let sljedeci = linije[j];
+                if (jelPrazan(sljedeci)) continue;
+                if (jelZagrada(sljedeci)) continue;
 
+                let tt = sljedeci.trim();
 
-        let listaScena = [];
-        let trenutnaScena = { naslov: "NO SCENE", replike: [] };
-        let trenutniSegment = []; 
-        let trenutnaUloga = null;
-        let trenutneLinije = [];
+                if (jelScena(tt)) return false;
+                if (jelSvaVelikaSlova(tt)) return false;
 
-        function pushReplika(){
-            if(trenutnaUloga && trenutneLinije.length > 0) {
-                trenutniSegment.push({
-                    role: trenutnaUloga,
-                    lines: trenutneLinije.slice()
-                });
+                return true; 
             }
-            trenutnaUloga = null;
-            trenutneLinije = [];
+            return false;
         }
 
-        function pushSegment() {
-            if (trenutniSegment.length > 0) 
-                trenutnaScena.replike.push(trenutniSegment.slice());
-            trenutniSegment = [];
-        }
+        function parsiraj() {
+            let scene = [];
+            let trenutnaScena = null;
+            let trenutniSegment = null;
+            let trenutniGovor = null;
+            let brojacReplici = 0;
+            let uGovoru = false;
 
-        function pushScena() {
-            if (trenutnaScena) 
-                listaScena.push(JSON.parse(JSON.stringify(trenutnaScena)));
-        }
+            for (let i = 0; i < linije.length; i++) {
+                let red = linije[i];
+                let t = (red || "").trim();
 
-        for (let i = 0; i < linijeTeksta.length; i++) {
-            let ln = linijeTeksta[i];
+                if (jelScena(t)) {
+                    if (trenutniSegment && trenutniSegment.replike.length > 0) {
+                        if (trenutnaScena) trenutnaScena.segmenti.push(trenutniSegment);
+                    }
 
-            if (jelNaslovScene(ln)) {
-                pushReplika();
-                pushSegment();
-                pushScena();
-                trenutnaScena = { naslov: ln, replike: [] };
-                continue;
-            }
+                    trenutnaScena = { naslov: t, segmenti: [], linije: [] };
+                    scene.push(trenutnaScena);
 
-            if (jelUloga(ln)) {
-                pushReplika();
-                trenutnaUloga = ln;
-                trenutneLinije = [];
-                continue;
-            }
-
-
-            if (jelZagrada(ln)) {
-                if (trenutnaUloga) 
-                    trenutneLinije.push(ln); 
-                continue;
-            }
-
-            if (jelGovor(ln)) {
-                if (trenutnaUloga) 
-                    trenutneLinije.push(ln);
-                continue;
-            }
-
-            if (jelAkcija(ln)) {
-                pushReplika();
-                pushSegment();
-                continue;
-            }
-
-            if (jelPrazna(ln)) {
-                continue; 
-            }
-        }
-
-        pushReplika();
-        pushSegment();
-        pushScena();
-
-        let rezultat = [];
-        for (let scena of listaScena) {
-            let brojSegmenata = scena.replike.length;
-
-            for (let i = 0; i < brojSegmenata; i++) {
-                let segment = scena.replike[i];
-
-                if (segment.length === 0) continue;
-
-                let uloge = [];
-                for (let blok of segment) {
-                    if (!uloge.includes(blok.role))
-                        uloge.push(blok.role);
+                    trenutniSegment = null;
+                    trenutniGovor = null;
+                    brojacReplici = 0;
+                    uGovoru = false;
+                    continue;
                 }
 
-                rezultat.push({
-                    scena: scena.naslov,
-                    segment: i + 1,
-                    uloge: uloge
-                });
+                if (!trenutnaScena) {
+                    trenutnaScena = { naslov: "", segmenti: [], linije: [] };
+                    scene.push(trenutnaScena);
+                }
+
+                trenutnaScena.linije.push(red);
+
+                if (jelPrazan(red)) {
+                    trenutniGovor = null;
+                    uGovoru = false;
+                    continue;
+                }
+
+                if (jelZagrada(red)) continue;
+
+                if (jeLiUloga(red, linije, i)) {
+                    if (!trenutniSegment) {
+                        trenutniSegment = {
+                            broj: trenutnaScena.segmenti.length + 1,
+                            replike: []
+                        };
+                    }
+
+                    brojacReplici++;
+                    trenutniGovor = {
+                        uloga: t,
+                        linije: [],
+                        pozicija: brojacReplici
+                    };
+
+                    trenutniSegment.replike.push(trenutniGovor);
+                    uGovoru = true;
+                    continue;
+                }
+
+                if (uGovoru && trenutniGovor) {
+                    trenutniGovor.linije.push(t);
+                } else {
+                    if (trenutniSegment && trenutniSegment.replike.length > 0) {
+                        trenutnaScena.segmenti.push(trenutniSegment);
+                        trenutniSegment = null;
+                    }
+                    trenutniGovor = null;
+                    uGovoru = false;
+                }
+            }
+
+            if (trenutniSegment && trenutniSegment.replike.length > 0) {
+                if (trenutnaScena) trenutnaScena.segmenti.push(trenutniSegment);
+            }
+
+            return scene;
+        }
+
+        let scene = parsiraj();
+        let rezultat = [];
+
+        for (let s of scene) {
+            for (let seg of s.segmenti) {
+                let uloge = [];
+                let viđeno = new Set();
+
+                for (let r of seg.replike) {
+                    if (!viđeno.has(r.uloga)) {
+                        viđeno.add(r.uloga);
+                        uloge.push(r.uloga);
+                    }
+                }
+
+                if (uloge.length > 0) {
+                    rezultat.push({
+                        scena: s.naslov,
+                        segment: seg.broj,
+                        uloge: uloge
+                    });
+                }
             }
         }
 
         return rezultat;
-    }
+    };
+
+
        
     let formatirajTekst = function(komanda) {
         const opcije = ["bold", "italic", "underline"];
