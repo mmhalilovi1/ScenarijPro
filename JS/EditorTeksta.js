@@ -510,6 +510,15 @@ let EditorTeksta = function (divElement){
         return true;
     };
 
+    let dajTekst = function () {
+        return divElement.innerText || "";
+    };
+
+    let ucitajTekst = function (tekst) {
+        divElement.innerText = tekst;
+    };
+
+
     return {
         dajBrojRijeci: dajBrojRijeci,
         dajUloge: dajUloge,
@@ -517,6 +526,8 @@ let EditorTeksta = function (divElement){
         brojLinijaTeksta: brojLinijaTeksta,
         scenarijUloge: scenarijUloge,
         grupisiUloge: grupisiUloge,
-        formatirajTekst: formatirajTekst
+        formatirajTekst: formatirajTekst,
+        dajTekst: dajTekst,
+        ucitajTekst: ucitajTekst
     }
 };

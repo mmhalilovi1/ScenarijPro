@@ -1,0 +1,18 @@
+[
+  {
+    "scenarioId": 1,
+    "type": "line_update",
+    "lineId": 1,
+    "nextLineId": null,
+    "content": "dobar dan",
+    "timestamp": 1767126193
+  },
+  {
+    "scenarioId": 1,
+    "type": "line_update",
+    "lineId": 1,
+    "nextLineId": null,
+    "content": "Kako ste",
+    "timestamp": 1767126267
+  }
+]

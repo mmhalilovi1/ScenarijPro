@@ -1,0 +1,11 @@
+{
+  "id": 1,
+  "title": "Test Scenarij",
+  "content": [
+    {
+      "lineId": 1,
+      "nextLineId": null,
+      "text": "Kako ste"
+    }
+  ]
+}

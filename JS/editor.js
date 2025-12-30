@@ -1,5 +1,9 @@
 let div = document.getElementById("editor");
 let editor = EditorTeksta(div); 
+const scenarioId = 1;
+const userId = 1;
+let locked = false;
+let lockedLineId = 1;
 
 function prikaziBrojRijeci() {
     let rijeci = editor.dajBrojRijeci();
@@ -151,3 +155,80 @@ document.getElementById("grupisi-uloge").onclick = prikaziGrupisaneUloge;
 document.getElementById("format-bold").onclick = () => editor.formatirajTekst("bold");
 document.getElementById("format-italic").onclick = () => editor.formatirajTekst("italic");
 document.getElementById("format-underline").onclick = () => editor.formatirajTekst("underline");
+
+// povezivanje editora i modula PoziviAjax
+window.onload = function () {
+    PoziviAjax.getScenario(scenarioId, (status, data) => {
+
+        if (status !== 200) {
+            let poruke = document.getElementById("poruke");
+            poruke.style.display = "block";
+            poruke.textContent = data?.message || "Greška pri učitavanju scenarija.";
+            return;
+        }
+
+        if (!data || !Array.isArray(data.content)) {
+            console.warn("Scenario nema content.");
+            return;
+        }
+
+        editor.ucitajTekst(
+            data.content.map(l => l.text).join("\n")
+        );
+    });
+};
+
+document.querySelector(".dugme-spasi").onclick = function () {
+    let poruke = document.getElementById("poruke");
+    poruke.style.display = "block";
+
+    if (!locked) {
+        poruke.textContent = "Prvo morate zaključati liniju.";
+        return;
+    }
+
+    const tekst = editor.dajTekst();
+    const linije = tekst.split("\n");
+
+    PoziviAjax.updateLine(
+        scenarioId,
+        lockedLineId,
+        userId,
+        linije,
+        (status, data) => {
+            if (status === 200) {
+                poruke.textContent = "Scenarij uspješno sačuvan.";
+            } else {
+                poruke.textContent = data?.message || "Greška pri snimanju.";
+            }
+        }
+    );
+};
+
+document.getElementById("lock-line").onclick = function () {
+    PoziviAjax.lockLine(scenarioId, lockedLineId, userId, (status, data) => {
+        let poruke = document.getElementById("poruke");
+        poruke.style.display = "block";
+
+        if (status === 200) {
+            locked = true;
+            poruke.textContent = "Linija zaključana.";
+        } else {
+            poruke.textContent = data?.message || "Greška pri zaključavanju.";
+        }
+    });
+};
+
+document.getElementById("unlock-line").onclick = function () {
+    PoziviAjax.unlockLine(scenarioId, lockedLineId, userId, (status, data) => {
+        let poruke = document.getElementById("poruke");
+        poruke.style.display = "block";
+
+        if (status === 200) {
+            locked = false;
+            poruke.textContent = "Linija otključana.";
+        } else {
+            poruke.textContent = data?.message || "Greška pri otključavanju.";
+        }
+    });
+};
