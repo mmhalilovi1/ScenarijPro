@@ -15,7 +15,7 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        PoziviAjax.postScenario(title.trim(), (status, data) => {
+        PoziviAjaxFetch.postScenario(title.trim(), (status, data) => {
 
             if (status === 201 || status === 200) {
                 alert("Scenarij uspješno kreiran!");

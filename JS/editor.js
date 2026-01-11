@@ -156,9 +156,9 @@ document.getElementById("format-bold").onclick = () => editor.formatirajTekst("b
 document.getElementById("format-italic").onclick = () => editor.formatirajTekst("italic");
 document.getElementById("format-underline").onclick = () => editor.formatirajTekst("underline");
 
-// povezivanje editora i modula PoziviAjax
+// povezivanje editora i modula PoziviAjaxFetch
 window.onload = function () {
-    PoziviAjax.getScenario(scenarioId, (status, data) => {
+    PoziviAjaxFetch.getScenario(scenarioId, (status, data) => {
 
         if (status !== 200) {
             let poruke = document.getElementById("poruke");
@@ -190,7 +190,7 @@ document.querySelector(".dugme-spasi").onclick = function () {
     const tekst = editor.dajTekst();
     const linije = tekst.split("\n");
 
-    PoziviAjax.updateLine(
+    PoziviAjaxFetch.updateLine(
         scenarioId,
         lockedLineId,
         userId,
@@ -206,7 +206,7 @@ document.querySelector(".dugme-spasi").onclick = function () {
 };
 
 document.getElementById("lock-line").onclick = function () {
-    PoziviAjax.lockLine(scenarioId, lockedLineId, userId, (status, data) => {
+    PoziviAjaxFetch.lockLine(scenarioId, lockedLineId, userId, (status, data) => {
         let poruke = document.getElementById("poruke");
         poruke.style.display = "block";
 
@@ -220,7 +220,7 @@ document.getElementById("lock-line").onclick = function () {
 };
 
 document.getElementById("unlock-line").onclick = function () {
-    PoziviAjax.unlockLine(scenarioId, lockedLineId, userId, (status, data) => {
+    PoziviAjaxFetch.unlockLine(scenarioId, lockedLineId, userId, (status, data) => {
         let poruke = document.getElementById("poruke");
         poruke.style.display = "block";
 

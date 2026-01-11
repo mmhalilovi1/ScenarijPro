@@ -1,4 +1,4 @@
-const PoziviAjax = (function () {
+const PoziviAjaxFetch = (function () {
 
     function handleResponse(response, callback) {
         response.json().then(data => callback(response.status, data))
