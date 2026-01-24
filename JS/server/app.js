@@ -1,6 +1,9 @@
 const express = require("express");
 const scenariosRoutes = require("./routes/scenarios");
 const path = require("path");
+const { sequelize } = require("./models");
+const initializeDatabase = require("./utils/initializeDatabase");
+const setupDatabase = require("./utils/setupDatabase");
 
 const app = express();
 
@@ -15,4 +18,24 @@ global.characterLocks = {};
 app.use(express.json()); 
 app.use("/api/scenarios", scenariosRoutes);
 
-app.listen(3000);
+async function startServer() {
+    try {
+        const dbSetupSuccess = await setupDatabase();
+        if (!dbSetupSuccess) {
+            process.exit(1);
+        }
+
+        await sequelize.authenticate();
+        
+        await sequelize.sync({ force: true });
+        
+        await initializeDatabase();
+        
+        app.listen(3000);
+    } catch (error) {
+        console.error(error);
+        process.exit(1);
+    }
+}
+
+startServer();
