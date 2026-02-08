@@ -1,9 +1,15 @@
 let div = document.getElementById("editor");
-let editor = EditorTeksta(div); 
-const scenarioId = 1;
-const userId = 1;
+let editor = EditorTeksta(div);
+let userId = null;
+let scenarioId = null;
 let locked = false;
 let lockedLineId = 1;
+
+function getScenarioIdFromUrl() {
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id");
+    return id ? parseInt(id, 10) : null;
+}
 
 function prikaziBrojRijeci() {
     let rijeci = editor.dajBrojRijeci();
@@ -158,27 +164,51 @@ document.getElementById("format-underline").onclick = () => editor.formatirajTek
 
 // povezivanje editora i modula PoziviAjaxFetch
 window.onload = function () {
-    PoziviAjaxFetch.getScenario(scenarioId, (status, data) => {
+    scenarioId = getScenarioIdFromUrl();
+    if (!scenarioId) {
+        window.location.href = "projects.html";
+        return;
+    }
 
-        if (status !== 200) {
-            let poruke = document.getElementById("poruke");
-            poruke.style.display = "block";
-            poruke.textContent = data?.message || "Greška pri učitavanju scenarija.";
+    PoziviAjaxFetch.getAuthUser(function (status, authData) {
+        if (status !== 200 || !authData || !authData.id) {
+            window.location.href = "login.html";
             return;
         }
+        userId = authData.id;
 
-        if (!data || !Array.isArray(data.content)) {
-            console.warn("Scenario nema content.");
-            return;
-        }
+        PoziviAjaxFetch.getScenario(scenarioId, (status, data) => {
 
-        editor.ucitajTekst(
-            data.content.map(l => l.text).join("\n")
-        );
+            if (status !== 200) {
+                let poruke = document.getElementById("poruke");
+                poruke.style.display = "block";
+                poruke.textContent = data?.message || "Greška pri učitavanju scenarija.";
+                return;
+            }
+
+            const titleEl = document.getElementById("scenario-title");
+            if (titleEl && data.title) {
+                titleEl.textContent = data.title;
+            }
+
+            if (!data || !Array.isArray(data.content)) {
+                console.warn("Scenario nema content.");
+                return;
+            }
+
+            if (data.content.length > 0) {
+                lockedLineId = data.content[0].lineId;
+            }
+
+            editor.ucitajTekst(
+                data.content.map(l => l.text).join("\n")
+            );
+        });
     });
 };
 
 document.querySelector(".dugme-spasi").onclick = function () {
+    if (!scenarioId || userId == null) return;
     let poruke = document.getElementById("poruke");
     poruke.style.display = "block";
 
@@ -206,6 +236,7 @@ document.querySelector(".dugme-spasi").onclick = function () {
 };
 
 document.getElementById("lock-line").onclick = function () {
+    if (!scenarioId || userId == null) return;
     PoziviAjaxFetch.lockLine(scenarioId, lockedLineId, userId, (status, data) => {
         let poruke = document.getElementById("poruke");
         poruke.style.display = "block";
@@ -220,6 +251,7 @@ document.getElementById("lock-line").onclick = function () {
 };
 
 document.getElementById("unlock-line").onclick = function () {
+    if (!scenarioId || userId == null) return;
     PoziviAjaxFetch.unlockLine(scenarioId, lockedLineId, userId, (status, data) => {
         let poruke = document.getElementById("poruke");
         poruke.style.display = "block";

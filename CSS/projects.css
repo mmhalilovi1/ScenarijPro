@@ -176,6 +176,18 @@ input[type=text] {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); 
 }
 
+.grid-container .kartica-scenarij {
+    padding: 10px;
+    border-radius: 10px;
+    border: 2px solid lightgray;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+    background-color: white;
+}
+
+.grid-container .kartica-scenarij:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
 .kartica-zaglavlje {
     border-style: none;
     display: flex;

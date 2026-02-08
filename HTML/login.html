@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>ScenarijiPro - Prijava</title>
+        <meta charset="utf-8"/>
+        <meta name="viewport" content="width=device-width"/>
+        <link rel="stylesheet" type="text/css" href="../CSS/user.css">
+        <style>
+            .auth-box { max-width: 400px; margin: 0 auto; }
+            .auth-box h1 { text-align: center; color: #5B3FFF; margin-bottom: 24px; }
+            .auth-box label { display: block; margin-top: 12px; }
+            .auth-box input { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; }
+            .auth-box button { width: 100%; padding: 10px; margin-top: 16px; cursor: pointer; background: #5B3FFF; color: white; border: none; border-radius: 8px; font-size: 16px; }
+            .auth-box button:hover { background: #4a2fe6; }
+            .auth-tabs { display: flex; margin-bottom: 20px; }
+            .auth-tabs button { flex: 1; padding: 10px; border: 1px solid #ccc; background: #f5f6fa; cursor: pointer; }
+            .auth-tabs button.active { background: #E9EEFF; color: #5B3FFF; font-weight: bold; }
+            .auth-panel { display: none; }
+            .auth-panel.active { display: block; }
+            .auth-msg { margin-top: 12px; padding: 8px; border-radius: 6px; display: none; }
+            .auth-msg.error { background: #ffdddd; color: #c00; display: block; }
+            .auth-msg.success { background: #ddffdd; color: #060; display: block; }
+        </style>
+    </head>
+    <body>
+        <div class="glavni-dio auth-box">
+            <h1>ScenarijiPro</h1>
+            <div class="auth-tabs">
+                <button type="button" id="tab-login" class="active">Prijava</button>
+                <button type="button" id="tab-register">Registracija</button>
+            </div>
+            <div id="panel-login" class="auth-panel active">
+                <form id="form-login">
+                    <label for="login-username">Korisničko ime</label>
+                    <input type="text" id="login-username" name="username" required autocomplete="username">
+                    <label for="login-password">Šifra</label>
+                    <input type="password" id="login-password" name="password" required autocomplete="current-password">
+                    <div id="login-msg" class="auth-msg"></div>
+                    <button type="submit">Prijavi se</button>
+                </form>
+            </div>
+            <div id="panel-register" class="auth-panel">
+                <form id="form-register">
+                    <label for="reg-username">Korisničko ime (min. 2 znaka)</label>
+                    <input type="text" id="reg-username" name="username" required autocomplete="username">
+                    <label for="reg-password">Šifra (min. 4 znaka)</label>
+                    <input type="password" id="reg-password" name="password" required autocomplete="new-password">
+                    <div id="reg-msg" class="auth-msg"></div>
+                    <button type="submit">Registruj se</button>
+                </form>
+            </div>
+        </div>
+        <script src="../JS/PoziviAjaxFetch.js"></script>
+        <script src="../JS/auth.js"></script>
+    </body>
+</html>

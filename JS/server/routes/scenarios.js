@@ -19,6 +19,20 @@ function wrapText(text) {
 }
 
 
+router.get("/", async (req, res) => {
+    try {
+        const scenarios = await Scenario.findAll({
+            attributes: ['id', 'title'],
+            order: [['id', 'ASC']]
+        });
+        return res.status(200).json(
+            scenarios.map(s => ({ id: s.id, title: s.title }))
+        );
+    } catch (err) {
+        return res.status(500).json({ message: "Greška na serveru!" });
+    }
+});
+
 router.post("/", async (req, res) => {
     try {   
         let title = req.body.title;
@@ -37,7 +51,7 @@ router.post("/", async (req, res) => {
             text: ""
         });
 
-        res.status(200).json({
+        res.status(201).json({
             id: scenario.id,
             title: scenario.title,
             content: [
@@ -100,6 +114,32 @@ router.post("/:scenarioId/lines/:lineId/lock", async (req, res) => {
     }
 });
 
+router.post("/:scenarioId/lines/:lineId/unlock", async (req, res) => {
+    const scenarioId = parseInt(req.params.scenarioId);
+    const lineId = parseInt(req.params.lineId);
+    const userId = req.body.userId;
+
+    if (!userId) {
+        return res.status(400).json({ message: "Nedostaje userId!" });
+    }
+
+    try {
+        const scenario = await Scenario.findByPk(scenarioId);
+        if (!scenario)
+            return res.status(404).json({ message: "Scenario ne postoji!" });
+
+        const lock = global.lineLocks[userId];
+        if (!lock || lock.scenarioId !== scenarioId || lock.lineId !== lineId) {
+            return res.status(409).json({ message: "Linija nije zakljucana od strane ovog korisnika!" });
+        }
+
+        delete global.lineLocks[userId];
+        return res.status(200).json({ message: "Linija je uspjesno otkljucana!" });
+    } catch (err) {
+        return res.status(500).json({ message: "Greška na serveru!" });
+    }
+});
+
 router.put("/:scenarioId/lines/:lineId", async (req, res) => {
     const scenarioId = parseInt(req.params.scenarioId);
     const lineId = parseInt(req.params.lineId);
@@ -153,8 +193,15 @@ router.put("/:scenarioId/lines/:lineId", async (req, res) => {
 
         const oldNext = currentLine.nextLineId;
 
-        const maxId = Math.max(...allLines.map(l => l.lineId));
-        let nextId = maxId + 1;
+        const lineMap = {};
+        allLines.forEach(l => { lineMap[l.lineId] = l; });
+
+        const tailLineIds = [];
+        let walk = oldNext;
+        while (walk != null && lineMap[walk]) {
+            tailLineIds.push(walk);
+            walk = lineMap[walk].nextLineId;
+        }
 
         await Line.destroy({
             where: {
@@ -162,6 +209,18 @@ router.put("/:scenarioId/lines/:lineId", async (req, res) => {
                 lineId: lineId
             }
         });
+
+        if (tailLineIds.length > 0) {
+            await Line.destroy({
+                where: {
+                    scenarioId: scenarioId,
+                    lineId: { [Op.in]: tailLineIds }
+                }
+            });
+        }
+
+        const maxId = Math.max(...allLines.map(l => l.lineId), ...tailLineIds, 0);
+        let nextId = maxId + 1;
 
         const newLinesData = wrappedLines.map((txt, i) => ({
             scenarioId: scenarioId,
@@ -173,7 +232,7 @@ router.put("/:scenarioId/lines/:lineId", async (req, res) => {
         for (let i = 0; i < newLinesData.length - 1; i++) {
             newLinesData[i].nextLineId = newLinesData[i + 1].lineId;
         }
-        newLinesData[newLinesData.length - 1].nextLineId = oldNext;
+        newLinesData[newLinesData.length - 1].nextLineId = null;
 
         await Line.bulkCreate(newLinesData);
 

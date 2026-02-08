@@ -1,5 +1,8 @@
 const express = require("express");
+const session = require("express-session");
 const scenariosRoutes = require("./routes/scenarios");
+const authRoutes = require("./routes/auth");
+const usersRoutes = require("./routes/users");
 const path = require("path");
 const { sequelize } = require("./models");
 const initializeDatabase = require("./utils/initializeDatabase");
@@ -10,13 +13,21 @@ const app = express();
 const ROOT_DIR = path.join(__dirname, "../../");
 app.use(express.static(ROOT_DIR));
 
-
 // globalni lockovi
 global.lineLocks = {};
 global.characterLocks = {};
 
-app.use(express.json()); 
+app.use(express.json());
+app.use(session({
+    secret: "wt26-scenarijipro-secret",
+    resave: false,
+    saveUninitialized: false,
+    cookie: { httpOnly: true, maxAge: 7 * 24 * 60 * 60 * 1000 }
+}));
+
 app.use("/api/scenarios", scenariosRoutes);
+app.use("/api/auth", authRoutes);
+app.use("/api/users", usersRoutes);
 
 async function startServer() {
     try {
@@ -31,7 +42,9 @@ async function startServer() {
         
         await initializeDatabase();
         
-        app.listen(3000);
+        app.listen(3000, () => {
+            console.log("Server pokrenut!");    
+        });
     } catch (error) {
         console.error(error);
         process.exit(1);

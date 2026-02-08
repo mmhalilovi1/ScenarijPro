@@ -30,7 +30,7 @@ async function initializeDatabase() {
 
         await Delta.bulkCreate(deltasData);
     } catch (err) {
-        console.error(error);
+        console.error(err);
     }
 }
 

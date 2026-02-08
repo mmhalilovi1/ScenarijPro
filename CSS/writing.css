@@ -21,9 +21,8 @@ body {
     padding: 20px;
     width: 97%;
     display: flex;
-    align-items: center;     
-    justify-content: space-between; 
-    position: sticky;
+    align-items: center;
+    justify-content: space-between;
     position: sticky;
     top: 0;
 }
@@ -119,9 +118,9 @@ body {
 
 #editor {
     background-color: #fff;
-    max-width: calc(100% - 250px);
-    margin: 60px 80px 0 400px;
-    padding: 200px 80px 70px 80px; /*top right bottom left*/
+    max-width: 900px;
+    margin: 60px auto 0 auto;
+    padding: 80px 60px 70px 60px;
     border-radius: 20px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
     font-family: 'Courier New', Courier, monospace;
@@ -214,7 +213,8 @@ body {
 /* div za dugmad za modul + div za prikaz poruka*/
 .dugmad, #poruke {
     background-color: #fff;
-    margin: 40px 80px 0 400px;
+    max-width: 900px;
+    margin: 40px auto 0 auto;
     border-radius: 20px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
     padding: 30px;

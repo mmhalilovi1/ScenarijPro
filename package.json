@@ -1,6 +1,11 @@
 {
+  "scripts": {
+    "start": "node JS/server/app.js"
+  },
   "dependencies": {
+    "bcryptjs": "^2.4.3",
     "express": "^4.22.1",
+    "express-session": "^1.18.1",
     "mysql2": "^3.16.1",
     "sequelize": "^6.37.7"
   },

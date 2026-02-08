@@ -16,31 +16,31 @@
             
             <div class="podaci-o-racunu">
                 <div>Podaci o korisničkom računu</div>
-                <form>
+                <form id="form-profil">
                     <label for="ime">Ime i prezime </label>
-                    <input type="text" id="ime" name="ime" placeholder="Mujo Mujic"><br>
-                    <label for="email">Email adresa </label>
-                    <input type="email" id="email" name="email" placeholder="mujo.mujic@primjer.com"><br>
+                    <input type="text" id="ime" name="ime" placeholder="Ime i prezime"><br>
+                    <label for="email-input">Email adresa </label>
+                    <input type="email" id="email-input" name="email" placeholder="email@primjer.com"><br>
                     <label for="br-elemenata">Broj elemenata po stranici </label>
-                    <input type="number" id="br-elemenata" name="br-elemenata" min="1" max="100">
+                    <input type="number" id="br-elemenata" name="br-elemenata" min="1" max="100" value="10">
                 </form>
             </div>
             <div class="sigurnost">
                 <div>Sigurnosne postavke</div>
-                <label for="sifra">Nova šifra </label>
-                <input type="password" id="sifra" name="sifra"><br>
+                <label for="sifra">Nova šifra (ostavite prazno da ne promijenite) </label>
+                <input type="password" id="sifra" name="sifra" placeholder="Nova šifra"><br>
                 <input type="checkbox" name="tfa" id="tfa">
                 <label for="tfa">Omogući Two-Factor Authentication</label>
             </div>
             <div class="notifikacije">
                 <div>Notifikacije</div>
                 <label>Preferirani način komunikacije </label>
-                <input type="radio" name="komunikacija" id="email">
-                <label for="email">Email</label>
-                <input type="radio" name="komunikacija" id="sms">
-                <label for="sms">SMS</label>
-                <input type="radio" name="komunikacija" id="none">
-                <label for="none">None</label><br>
+                <input type="radio" name="komunikacija" id="komunikacija-email" value="email">
+                <label for="komunikacija-email">Email</label>
+                <input type="radio" name="komunikacija" id="komunikacija-sms" value="sms">
+                <label for="komunikacija-sms">SMS</label>
+                <input type="radio" name="komunikacija" id="komunikacija-none" value="none">
+                <label for="komunikacija-none">None</label><br>
                 <label for="frequency">Notification frequency</label>
                 <select name="frequency" id="frequency">
                     <option value="daily">Daily</option>
@@ -49,7 +49,10 @@
                     <option value="never">Never</option>
                 </select>
             </div>
+            <div id="poruka-profil" style="margin-top:12px;display:none;"></div>
             <button id="spasi">Spasi promjene</button>
         </div>
+        <script src="../JS/PoziviAjaxFetch.js"></script>
+        <script src="../JS/user.js"></script>
     </body>
 </html>
