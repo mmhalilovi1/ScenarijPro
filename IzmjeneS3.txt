@@ -1,4 +1,0 @@
-Jedina izmjena koju sam morao napraviti jeste u file-ovima PoziviAjaxFetch.js, editor.js i projects.js 
-U file-u tests3Fetch.html se AJAX modul poziva punim imenom PoziviAjaxFetch, a ja sam u prvobitnoj implementaciji modul definisao i pozivao u odgovarajućim file-ovima skraćeno sa PoziviAjax
-
-Osim ove izmjene, nisam ništa morao popravljati. 
