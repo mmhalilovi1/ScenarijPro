@@ -7,6 +7,7 @@ const password = process.env.MYSQL_PASSWORD !== undefined
 const sequelize = new Sequelize('wt26', 'root', password, {
     host: 'localhost',
     dialect: 'mysql',
+    port: '3306',
     logging: false 
 });
 
