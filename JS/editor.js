@@ -166,13 +166,13 @@ document.getElementById("format-underline").onclick = () => editor.formatirajTek
 window.onload = function () {
     scenarioId = getScenarioIdFromUrl();
     if (!scenarioId) {
-        window.location.href = "projects.html";
+        window.location.href = "/HTML/projects.html";
         return;
     }
 
     PoziviAjaxFetch.getAuthUser(function (status, authData) {
         if (status !== 200 || !authData || !authData.id) {
-            window.location.href = "login.html";
+            window.location.href = "/HTML/login.html";
             return;
         }
         userId = authData.id;

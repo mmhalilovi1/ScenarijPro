@@ -11,7 +11,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     PoziviAjaxFetch.getAuthUser(function (status, data) {
         if (status !== 200) {
-            window.location.href = "login.html";
+            window.location.href = "/HTML/login.html";
             return;
         }
         const imeEl = document.getElementById("profil-ime");
@@ -30,7 +30,7 @@ document.addEventListener("DOMContentLoaded", function () {
         linkOdjava.addEventListener("click", function (e) {
             e.preventDefault();
             PoziviAjaxFetch.logout(function () {
-                window.location.href = "login.html";
+                window.location.href = "/HTML/login.html";
             });
         });
     }
@@ -47,7 +47,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             if (status === 201 || status === 200) {
                 alert("Scenarij uspješno kreiran!");
-                window.location.href = "writing.html?id=" + data.id;
+                window.location.href = "/HTML/writing.html?id=" + data.id;
             } else {
                 alert(data?.message || "Greška pri kreiranju scenarija.");
             }
@@ -74,7 +74,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const fragment = document.createDocumentFragment();
         lista.forEach(function (s) {
             const kartica = document.createElement("a");
-            kartica.href = "writing.html?id=" + s.id;
+            kartica.href = "/HTML/writing.html?id=" + s.id;
             kartica.className = "kartica-scenarij";
             kartica.style.textDecoration = "none";
             kartica.style.color = "inherit";
