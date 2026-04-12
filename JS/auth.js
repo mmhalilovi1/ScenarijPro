@@ -39,7 +39,7 @@
         }
         PoziviAjaxFetch.login(username, password, function (status, data) {
             if (status === 200) {
-                window.location.href = "projects.html";
+                window.location.href = "/HTML/projects.html";
             } else {
                 showMsg(loginMsg, (data && data.message) || "Greška pri prijavi.", true);
             }
@@ -60,7 +60,7 @@
         }
         PoziviAjaxFetch.register(username, password, function (status, data) {
             if (status === 201 || status === 200) {
-                window.location.href = "projects.html";
+                window.location.href = "/HTML/projects.html";
             } else {
                 showMsg(regMsg, (data && data.message) || "Greška pri registraciji.", true);
             }

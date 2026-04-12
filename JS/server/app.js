@@ -18,6 +18,7 @@ global.lineLocks = {};
 global.characterLocks = {};
 
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 app.use(session({
     secret: "wt26-scenarijipro-secret",
     resave: false,
@@ -28,6 +29,10 @@ app.use(session({
 app.use("/api/scenarios", scenariosRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/users", usersRoutes);
+
+app.get("/", (req, res) => {
+    res.sendFile(path.join(ROOT_DIR, "HTML", "login.html"));
+});
 
 async function startServer() {
     try {

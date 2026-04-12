@@ -2,7 +2,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     PoziviAjaxFetch.getAuthUser(function (status) {
         if (status !== 200) {
-            window.location.href = "login.html";
+            window.location.href = "/HTML/login.html";
             return;
         }
         ucitajProfil();
