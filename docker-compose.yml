@@ -1,0 +1,26 @@
+services:
+  mysql-db:
+    image: mysql:latest
+    container_name: mysql-db
+    networks:
+    - arm-zadaca-mreza
+    environment:
+      - MYSQL_ROOT_PASSWORD=password
+      - MYSQL_DATABASE=wt26
+
+  nodejs-app:
+    image: mmhalilovi1/arm-zadaca
+    container_name: nodejs-app
+    ports:
+    - "3000:3000"
+    networks:
+    - arm-zadaca-mreza
+    depends_on:
+    - mysql-db
+    restart: on-failure
+
+networks:
+  arm-zadaca-mreza:
+    external: true
+
+

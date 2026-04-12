@@ -3,8 +3,9 @@ const { Sequelize } = require('sequelize');
 async function setupDatabase() {
     try {
         const sequelizeAdmin = new Sequelize('', 'root', 'password', {
-            host: 'localhost',
+            host: 'mysql-db',
             dialect: 'mysql',
+            port: '3306',
             logging: false
         });
 

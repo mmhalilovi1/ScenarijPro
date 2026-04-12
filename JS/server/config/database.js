@@ -5,11 +5,11 @@ const password = process.env.MYSQL_PASSWORD !== undefined
     : 'password';
 
 const sequelize = new Sequelize('wt26', 'root', password, {
-    host: 'localhost',
+    host: 'mysql-db', 
     dialect: 'mysql',
     port: '3306',
     logging: false 
 });
 
 module.exports = sequelize;
-module.exports.dbConfig = { host: 'localhost', user: 'root', password, database: 'wt26' };
+module.exports.dbConfig = { host: 'mysql-db', user: 'root', password, database: 'wt26' };
